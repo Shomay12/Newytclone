@@ -61,7 +61,7 @@ export function StudioLineMetricChart({
         '2024-11-09',
         '2025-06-09',
         '2026-01-07',
-        data[data.length - 1]?.date || '2026-11-20',
+        data[data.length - 1]?.date || '2026-11-27',
       ];
     }
     const len = data.length;
@@ -86,6 +86,7 @@ export function StudioLineMetricChart({
       if (val === '2024-11-09') return '9 Nov 2024';
       if (val === '2025-06-09') return '9 Jun 2025';
       if (val === '2026-01-07') return '7 Jan 2026';
+      if (val === '2026-11-27') return '27 Nov 2026';
       if (val === '2026-11-20') return '20 Nov 2026';
       if (val === '2026-11-13') return '13 Nov 2026';
     }
