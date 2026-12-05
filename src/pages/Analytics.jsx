@@ -322,7 +322,7 @@ export default function Analytics() {
     if (channelInfo?.realtimeViews48h !== undefined && channelInfo?.realtimeViews48h !== null) {
       return Number(channelInfo.realtimeViews48h);
     }
-    return 193;
+    return 187;
   }, [isVideoMode, currentVideo?.realtimeViews48h, currentVideo?.views, channelInfo?.realtimeViews48h]);
 
   const realtimeScaledBars = useMemo(() => {
@@ -1092,7 +1092,7 @@ export default function Analytics() {
             </div>
           </div>
           <NotificationFunnelCard
-            pushSent={Math.round((channelInfo?.subscribers || 53883) * 0.07)}
+            pushSent={Math.round((channelInfo?.subscribers || 53784) * 0.07)}
             ctr="0.8%"
             viewsFromNotifs={Math.max(1, Math.round((agg.views || 0) * 0.001))}
           />
@@ -1554,7 +1554,7 @@ export default function Analytics() {
                       </div>
                     </div>
                     <span className="an26-notif-val">
-                      7.0% ({fmtV(Math.round((channelInfo?.subscribers || 53883) * 0.07))})
+                      7.0% ({fmtV(Math.round((channelInfo?.subscribers || 53784) * 0.07))})
                     </span>
                   </div>
                   <div className="an26-notif-row">
@@ -1566,7 +1566,7 @@ export default function Analytics() {
                       </div>
                     </div>
                     <span className="an26-notif-val">
-                      3.9% ({fmtV(Math.round((channelInfo?.subscribers || 53883) * 0.039))})
+                      3.9% ({fmtV(Math.round((channelInfo?.subscribers || 53784) * 0.039))})
                     </span>
                   </div>
                 </div>
