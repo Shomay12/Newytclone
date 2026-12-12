@@ -14,9 +14,9 @@ export const CHANNEL_BENCHMARKS = {
   name: 'Jesus Speaks Today',
   handle: '@jesusspeakstoday',
   subscribers: 53764,
-  lifetimeViews: 3696747,
+  lifetimeViews: 4270000,
   lifetimeWatchTime: 640000,
-  lifetimeRevenue: 5899062,
+  lifetimeRevenue: 6492000,
   averageRpm: 1595.74,
   averageCpm: 2750.00,
   joinedDate: '2023-02-11',
@@ -542,20 +542,20 @@ export function generateDailyTimeSeries(daysCount = 365, anchorDate = '2026-09-1
  * - Jan 2026: Upload surge peaking at ~10.5K
  * - Feb 2026 - 11 Dec 2026: Decaying tail to ~200-400
  * - Exactly sums to:
- *   - Views: 3,696,747 (37L)
+ *   - Views: 4,270,000 (4.27M)
  *   - Watch Time: 640,000 hrs (6.4L)
  *   - Subscribers: 53,764 (+53.9K)
- *   - Revenue: ₹58,99,062
+ *   - Revenue: ₹64,92,000
  */
 export function generateLifetimeTimeSeries() {
   const startDate = new Date('2023-02-11T00:00:00Z');
   const endDate = new Date('2026-12-11T00:00:00Z');
   const totalDays = Math.round((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24)) + 1; // 1400 days
 
-  const TARGET_VIEWS = 3696747;
+  const TARGET_VIEWS = 4270000;
   const TARGET_WATCH_HOURS = 640000;
   const TARGET_SUBS = 53764;
-  const TARGET_REVENUE = 5899062;
+  const TARGET_REVENUE = 6492000;
 
   const rawPoints = [];
 
