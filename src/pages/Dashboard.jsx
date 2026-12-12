@@ -676,7 +676,7 @@ export default function Dashboard() {
               alt={channelInfo?.name}
               className="dash26-live-avatar"
             />
-            <p className="dash26-live-channel">{channelInfo?.name || 'Jesus Is The Lord'}</p>
+            <p className="dash26-live-channel">{channelInfo?.name || 'Jesus Speaks Today'}</p>
             <div className="dash26-live-number yt-display-font">
               {liveSubCount.toLocaleString('en-IN')}
             </div>

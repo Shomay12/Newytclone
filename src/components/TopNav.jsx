@@ -341,8 +341,8 @@ const TopNav = ({ onToggleSidebar }) => {
                 <div className="profile-menu-header">
                   <img src={channelInfo.avatar || '/channel-avatar.png'} alt="Avatar" className="menu-avatar" />
                   <div>
-                    <p className="menu-channel-name">{channelInfo.name || 'Jesus Is The Lord'}</p>
-                    <p className="menu-channel-handle">{channelInfo.handle || '@jesusisthelord'}</p>
+                    <p className="menu-channel-name">{channelInfo.name || 'Jesus Speaks Today'}</p>
+                    <p className="menu-channel-handle">{channelInfo.handle || '@jesusspeakstoday'}</p>
                   </div>
                 </div>
                 <div className="menu-divider"></div>

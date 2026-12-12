@@ -270,7 +270,7 @@ export default function AdvancedModeView({
 
           <div className="an26-ctrl-box">
             <span className="an26-ctrl-box-lbl">Channel</span>
-            <span className="an26-ctrl-box-val">{channelInfo?.name || 'Jesus Is The Lord'}</span>
+            <span className="an26-ctrl-box-val">{channelInfo?.name || 'Jesus Speaks Today'}</span>
           </div>
 
           <div className="an26-ctrl-box">

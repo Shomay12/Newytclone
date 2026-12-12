@@ -11,9 +11,9 @@
  */
 
 export const CHANNEL_BENCHMARKS = {
-  name: 'Jesus Is The Lord',
-  handle: '@jesusisthelord',
-  subscribers: 53784,
+  name: 'Jesus Speaks Today',
+  handle: '@jesusspeakstoday',
+  subscribers: 53764,
   lifetimeViews: 3696747,
   lifetimeWatchTime: 640000,
   lifetimeRevenue: 5899062,
@@ -74,7 +74,7 @@ export const RAW_VIDEOS = [
     durationSecs: 1500,
     avgViewDuration: '12:51',
     avgViewDurationSecs: 771,
-    views: 62,
+    views: 54,
     ctr: 8.9,
     rpm: 427.2365,
     cpm: 58.65,
@@ -89,11 +89,11 @@ export const RAW_VIDEOS = [
     subscribersLost: 0,
     netSubscribers: 3,
     subscribersNet: 3,
-    viewsFormatted: '62',
+    viewsFormatted: '54',
     subscribersNetFormatted: '+3',
     subscribersGainedFormatted: '+3',
     sortOrder: 1,
-    realtimeViews48h: 62,
+    realtimeViews48h: 54,
     realtimeViews60m: 0
   },
   {
@@ -104,7 +104,7 @@ export const RAW_VIDEOS = [
     durationSecs: 862,
     avgViewDuration: '3:45',
     avgViewDurationSecs: 225,
-    views: 48,
+    views: 43,
     ctr: 7.2,
     rpm: 33.80,
     cpm: 58.14,
@@ -119,11 +119,11 @@ export const RAW_VIDEOS = [
     subscribersLost: 0,
     netSubscribers: 2,
     subscribersNet: 2,
-    viewsFormatted: '48',
+    viewsFormatted: '43',
     subscribersNetFormatted: '+2',
     subscribersGainedFormatted: '+2',
     sortOrder: 2,
-    realtimeViews48h: 48,
+    realtimeViews48h: 43,
     realtimeViews60m: 0
   },
   {
@@ -134,7 +134,7 @@ export const RAW_VIDEOS = [
     durationSecs: 734,
     avgViewDuration: '2:57',
     avgViewDurationSecs: 177,
-    views: 19,
+    views: 14,
     ctr: 6.4,
     rpm: 33.80,
     cpm: 58.14,
@@ -149,11 +149,11 @@ export const RAW_VIDEOS = [
     subscribersLost: 0,
     netSubscribers: 2,
     subscribersNet: 2,
-    viewsFormatted: '19',
+    viewsFormatted: '14',
     subscribersNetFormatted: '+2',
     subscribersGainedFormatted: '+2',
     sortOrder: 3,
-    realtimeViews48h: 19,
+    realtimeViews48h: 14,
     realtimeViews60m: 0
   },
   {
@@ -319,8 +319,11 @@ export function formatDateRangeText(startDateInput, endDateInput) {
 
   const sIso = s.toISOString().split('T')[0];
   const eIso = e.toISOString().split('T')[0];
-  if (sIso === '2023-02-11' && (eIso === '2026-12-04' || eIso === '2026-11-27' || eIso === '2026-11-20' || eIso === '2026-11-13' || eIso === '2026-11-03' || eIso === '2026-10-31')) {
-    return `11 Feb 2023 – ${eIso === '2026-12-04' ? '4 Dec' : (eIso === '2026-11-27' ? '27 Nov' : (eIso === '2026-11-20' ? '20 Nov' : (eIso === '2026-11-13' ? '13 Nov' : (eIso === '2026-11-03' ? '3 Nov' : '31 Oct'))))} 2026`;
+  if (sIso === '2023-02-11' && (eIso === '2026-12-11' || eIso === '2026-12-04' || eIso === '2026-11-27' || eIso === '2026-11-20' || eIso === '2026-11-13' || eIso === '2026-11-03' || eIso === '2026-10-31')) {
+    return `11 Feb 2023 – ${eIso === '2026-12-11' ? '11 Dec' : (eIso === '2026-12-04' ? '4 Dec' : (eIso === '2026-11-27' ? '27 Nov' : (eIso === '2026-11-20' ? '20 Nov' : (eIso === '2026-11-13' ? '13 Nov' : (eIso === '2026-11-03' ? '3 Nov' : '31 Oct')))))} 2026`;
+  }
+  if (sIso === '2026-11-14' && eIso === '2026-12-11') {
+    return '14 Nov – 11 Dec 2026';
   }
   if (sIso === '2026-11-07' && eIso === '2026-12-04') {
     return '7 Nov – 4 Dec 2026';
@@ -529,7 +532,7 @@ export function generateDailyTimeSeries(daysCount = 365, anchorDate = '2026-09-1
 }
 
 /**
- * Generate accurate Lifetime time series data (11 Feb 2023 – 4 Dec 2026, 1393 days)
+ * Generate accurate Lifetime time series data (11 Feb 2023 – 11 Dec 2026, 1400 days)
  * Exactly replicating the YouTube Studio Lifetime graph:
  * - Feb 2023 - May 2023: Heavy viral launch explosion (multi-peaks oscillating up to ~28K)
  * - Jun 2023 - Sep 2023: Second wave peaking at ~22K in Aug/Sep
@@ -537,21 +540,21 @@ export function generateDailyTimeSeries(daysCount = 365, anchorDate = '2026-09-1
  * - Nov 2024: Steep algorithm viral spike peaking at ~20K
  * - Jan 2025 - Dec 2025: Stable baseline (~1.5K-4K)
  * - Jan 2026: Upload surge peaking at ~10.5K
- * - Feb 2026 - 4 Dec 2026: Decaying tail to ~200-400
+ * - Feb 2026 - 11 Dec 2026: Decaying tail to ~200-400
  * - Exactly sums to:
  *   - Views: 3,696,747 (37L)
  *   - Watch Time: 640,000 hrs (6.4L)
- *   - Subscribers: 53,784 (+53.9K)
+ *   - Subscribers: 53,764 (+53.9K)
  *   - Revenue: ₹58,99,062
  */
 export function generateLifetimeTimeSeries() {
   const startDate = new Date('2023-02-11T00:00:00Z');
-  const endDate = new Date('2026-12-04T00:00:00Z');
-  const totalDays = Math.round((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24)) + 1; // 1393 days
+  const endDate = new Date('2026-12-11T00:00:00Z');
+  const totalDays = Math.round((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24)) + 1; // 1400 days
 
   const TARGET_VIEWS = 3696747;
   const TARGET_WATCH_HOURS = 640000;
-  const TARGET_SUBS = 53784;
+  const TARGET_SUBS = 53764;
   const TARGET_REVENUE = 5899062;
 
   const rawPoints = [];
@@ -737,7 +740,7 @@ export function generateLifetimeTimeSeries() {
   return result;
 }
 
-export const DAILY_SERIES = generateDailyTimeSeries(365, '2026-12-04');
+export const DAILY_SERIES = generateDailyTimeSeries(365, '2026-12-11');
 
 /**
  * Filter daily metrics based on date range boundaries

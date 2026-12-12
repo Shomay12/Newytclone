@@ -143,7 +143,7 @@ const Sidebar = ({ isCollapsed, isMobileOpen, onCloseMobile, onOpenSettings }) =
                 className="channel-avatar" 
               />
               <h2 className="channel-name">Your channel</h2>
-              <p className="channel-subtitle">{channelInfo?.name || 'Jesus Is The Lord'}</p>
+              <p className="channel-subtitle">{channelInfo?.name || 'Jesus Speaks Today'}</p>
             </div>
           )
         )}

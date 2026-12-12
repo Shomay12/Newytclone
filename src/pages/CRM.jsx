@@ -48,7 +48,7 @@ const PRESET_THUMBNAILS = [
 ];
 
 export function computeDatesForPreset(presetKey, anchorDate) {
-  const cleanAnchor = anchorDate ? anchorDate.split('T')[0] : '2026-12-04';
+  const cleanAnchor = anchorDate ? anchorDate.split('T')[0] : '2026-12-11';
   const today = new Date(`${cleanAnchor}T00:00:00Z`);
   const formatDate = (d) => d.toISOString().split('T')[0];
   const subDays = (d, count) => {
@@ -71,7 +71,7 @@ export function computeDatesForPreset(presetKey, anchorDate) {
     return { start: formatDate(subDays(today, 364)), end: todayStr };
   }
   if (presetKey === 'lifetime' || presetKey === 'since_published') {
-    return { start: '2023-02-11', end: '2026-12-04' };
+    return { start: '2023-02-11', end: '2026-12-11' };
   }
   if (presetKey === '2026') {
     return { start: '2026-01-01', end: todayStr };
@@ -370,9 +370,9 @@ export default function CRM() {
 
   // Date Range Draft State
   const [dateDraft, setDateDraft] = useState({
-    anchorDate: simulationAnchorDate || '2026-12-04',
-    startDate: customStartDate || '2026-11-07',
-    endDate: customEndDate || '2026-12-04',
+    anchorDate: simulationAnchorDate || '2026-12-11',
+    startDate: customStartDate || '2026-11-14',
+    endDate: customEndDate || '2026-12-11',
     preset: selectedDateRange || 'lifetime'
   });
 
@@ -434,9 +434,9 @@ export default function CRM() {
 
   useEffect(() => {
     setDateDraft({
-      anchorDate: simulationAnchorDate || '2026-12-04',
-      startDate: customStartDate || '2026-11-07',
-      endDate: customEndDate || '2026-12-04',
+      anchorDate: simulationAnchorDate || '2026-12-11',
+      startDate: customStartDate || '2026-11-14',
+      endDate: customEndDate || '2026-12-11',
       preset: selectedDateRange || 'lifetime'
     });
   }, [simulationAnchorDate, customStartDate, customEndDate, selectedDateRange]);
@@ -1954,7 +1954,8 @@ export default function CRM() {
                 <div className="crm-quick-pill-row" style={{ marginTop: 8 }}>
                   <span className="crm-field-label" style={{ marginBottom: 0 }}>28-day templates:</span>
                   {[
-                    { label: 'Nov 7 – Dec 4, 2026 (Default)', start: '2026-11-07', end: '2026-12-04' },
+                    { label: 'Nov 14 – Dec 11, 2026 (Default)', start: '2026-11-14', end: '2026-12-11' },
+                    { label: 'Nov 7 – Dec 4, 2026', start: '2026-11-07', end: '2026-12-04' },
                     { label: 'Oct 31 – Nov 27, 2026', start: '2026-10-31', end: '2026-11-27' },
                     { label: 'Oct 24 – Nov 20, 2026', start: '2026-10-24', end: '2026-11-20' },
                     { label: 'Oct 17 – Nov 13, 2026', start: '2026-10-17', end: '2026-11-13' },
