@@ -39,7 +39,7 @@ export default function ResearchHub({ channelInfo, videos = [], channelPrefix, o
         thumbnail: v.thumbnail || '/thumbnails/latest_video.png',
         duration: v.duration || '8:24',
         author: channelInfo?.name || 'Jesus Speaks Today',
-        subs: channelInfo?.subscribersFormatted || '53,767',
+        subs: channelInfo?.subscribersFormatted || '53,948',
         viewsNum,
         views: v.viewsFormatted || fmtV(viewsNum),
         date: formatPublishDate(v),
